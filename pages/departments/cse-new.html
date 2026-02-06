@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science & Engineering - GPCET</title>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/department-redesign.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Additional inline styles for better appearance */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .dept-content-section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .content-card h3 {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .content-card p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.4);
+        }
+        
+        .stat-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .stat-card h4 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .vm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .vm-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            border-top: 5px solid #3b82f6;
+        }
+        
+        .vm-card h3 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .vm-card h3 i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+        }
+        
+        .vm-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+        
+        .objectives-list {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .objective-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            display: flex;
+            gap: 2rem;
+            align-items: start;
+            transition: all 0.3s ease;
+        }
+        
+        .objective-item:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            transform: translateX(10px);
+        }
+        
+        .objective-badge {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .objective-content h4 {
+            font-size: 1.4rem;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .objective-content p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #475569;
+            margin: 0;
+        }
+        
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .faculty-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .faculty-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+        
+        .faculty-info {
+            padding: 2rem;
+        }
+        
+        .faculty-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faculty-designation {
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+        
+        .faculty-qualification {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .faculty-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        
+        .faculty-contact span {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .faculty-contact i {
+            width: 20px;
+            color: #3b82f6;
+        }
+        
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .lab-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .lab-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .lab-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+        
+        .lab-content {
+            padding: 2.5rem;
+        }
+        
+        .lab-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .lab-description {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .lab-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .lab-features li {
+            padding: 0.75rem 0;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+        
+        .lab-features i {
+            color: #3b82f6;
+            font-size: 1.1rem;
+        }
+        
+        .bg-gradient {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .dept-hero {
+                height: 400px;
+            }
+            
+            .dept-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dept-hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-stat {
+                padding: 1rem 1.5rem;
+            }
+            
+            .hero-stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .vm-grid,
+            .faculty-grid,
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Two-Row Header Structure -->
+    <header class="unified-header">
+        <!-- Top Row: Accreditation, Contact, Social -->
+        <div class="header-top-row">
+            <div class="header-container">
+                <div class="accreditation-logos">
+                    <div class="accreditation-item">
+                        <img src="../../uploads/naac-logo.png" alt="NAAC Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NAAC A+</span>
+                    </div>
+                    <div class="accreditation-item">
+                        <img src="../../uploads/nba-logo.png" alt="NBA Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NBA</span>
+                    </div>
+                </div>
+                <div class="header-contact-social">
+                    <div class="header-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 123-456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@gpcet.edu</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Logo and Navigation -->
+        <div class="header-bottom-row">
+            <div class="header-container">
+                <div class="nav-logo">
+                    <img src="../../uploads/gpcet-logo.png" alt="GPCET Logo" class="logo-img">
+                    <h2><a href="../../index.html" style="text-decoration: none; color: inherit;">GPCET</a></h2>
+                </div>
+                
+                <nav class="header-nav">
+                    <ul class="nav-menu">
+                        <li><a href="../../index.html" class="nav-link home-link">HOME</a></li>
+                        <li><a href="../about.html" class="nav-link">ABOUT US</a></li>
+                        <li><a href="#academics" class="nav-link">ACADEMICS</a></li>
+                        <li class="dropdown">
+                            <a href="#departments" class="nav-link dropdown-toggle active">DEPARTMENTS <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="cse-new.html">Computer Science & Engineering</a></li>
+                                <li><a href="mechanical.html">Mechanical Engineering</a></li>
+                                <li><a href="eee.html">Electrical & Electronics Engineering</a></li>
+                                <li><a href="civil.html">Civil Engineering</a></li>
+                                <li><a href="ece.html">Electronics & Communication Engineering</a></li>
+                                <li><a href="chemical.html">Chemical Engineering</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#placements" class="nav-link">PLACEMENTS</a></li>
+                        <li><a href="#research" class="nav-link">RESEARCH</a></li>
+                        <li class="dropdown">
+                            <a href="#student-resources" class="nav-link dropdown-toggle">STUDENT RESOURCES <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="../news-events.html">News & Events</a></li>
+                                <li><a href="#library">Library</a></li>
+                                <li><a href="#hostel">Hostel</a></li>
+                                <li><a href="#sports">Sports & Recreation</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#contact" class="nav-link dropdown-toggle">CONTACT US <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#contact">Contact Information</a></li>
+                                <li><a href="#directions">Directions</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Latest News</span>
+            </div>
+            <div class="ticker-content">
+                <div class="ticker-text" id="ticker-text">
+                    <span class="ticker-item">🎓 Admissions open for Academic Year 2024-25 - Apply Now!</span>
+                    <span class="ticker-item">🏆 GPCET students win National Level Technical Competition</span>
+                    <span class="ticker-item">📚 New Research Lab inaugurated in Computer Science Department</span>
+                    <span class="ticker-item">🌟 Placement Drive 2024 - 95% students placed in top companies</span>
+                </div>
+            </div>
+            <div class="ticker-controls">
+                <button class="ticker-pause" id="ticker-pause" title="Pause/Play">
+                    <i class="fas fa-pause"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Hero Section -->
+    <section class="dept-hero">
+        <div class="dept-hero-content">
+            <h1>Computer Science & Engineering</h1>
+            <p class="dept-hero-subtitle">Pioneering Innovation in Computing Technology</p>
+            <div class="dept-hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">540</span>
+                    <span class="hero-stat-label">UG Intake</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">18</span>
+                    <span class="hero-stat-label">PG Intake</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">2007</span>
+                    <span class="hero-stat-label">Established</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">95%</span>
+                    <span class="hero-stat-label">Placement</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="dept-breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><span class="breadcrumb-separator">/</span></li>
+                <li><a href="#departments">Departments</a></li>
+                <li><span class="breadcrumb-separator">/</span></li>
+                <li>Computer Science & Engineering</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Department Navigation Tabs -->
+    <section class="dept-nav-tabs">
+        <div class="container">
+            <div class="dept-tabs-container">
+                <button class="dept-tab active" data-section="about">
+                    <i class="fas fa-info-circle"></i> About
+                </button>
+                <button class="dept-tab" data-section="vision-mission">
+                    <i class="fas fa-bullseye"></i> Vision & Mission
+                </button>
+                <button class="dept-tab" data-section="peo-po-pso">
+                    <i class="fas fa-graduation-cap"></i> PEO's, PO's & PSO's
+                </button>
+                <button class="dept-tab" data-section="faculty">
+                    <i class="fas fa-users"></i> Faculty
+                </button>
+                <button class="dept-tab" data-section="laboratories">
+                    <i class="fas fa-flask"></i> Laboratories
+                </button>
+                <button class="dept-tab" data-section="placements">
+                    <i class="fas fa-briefcase"></i> Placements
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Department Section -->
+    <section id="about" class="dept-content-section">
+        <div class="container">
+            <h2 class="section-title">About Department</h2>
+            <p class="section-subtitle">Leading the way in computer science education and research since 2007</p>
+
+            <div class="content-card">
+                <h3>Welcome to CSE Department</h3>
+                <p>The Department of Computer Science and Engineering (CSE) at GPCET symbolizes the GPCET tradition of excellence as a leader in computer science and engineering education and research. The Department is also accredited by National Board of Accreditation.</p>
+                
+                <p>CSE is in a period of exciting growth and opportunity. The department is dedicated to education, research and overall excellence. CSE Graduates capture leading appointments in IT service industries, as well as fuel the Internet, wireless communications, and cross-disciplinary IT Industries.</p>
+                
+                <p>The CSE program at GPCET was started in 2007. Recognized by AICTE and affiliated to JNTUA, Anantapuramu the current intake is 540 students. It also offers Post Graduate programme in Computer Science and Engineering with an intake of 18.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h4>540</h4>
+                    <p>UG Intake</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>18</h4>
+                    <p>PG Intake</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>2007</h4>
+                    <p>Established</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-award"></i>
+                    <h4>NBA</h4>
+                    <p>Accredited</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision-mission" class="dept-content-section bg-gradient">
+        <div class="container">
+            <h2 class="section-title">Vision & Mission</h2>
+            <p class="section-subtitle">Guiding principles that drive our department forward</p>
+
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <h3><i class="fas fa-eye"></i> Vision</h3>
+                    <p>To deliver the qualitative, innovative and ethical computer science technocrats who strive for the benefit of society.</p>
+                </div>
+                <div class="vm-card">
+                    <h3><i class="fas fa-bullseye"></i> Mission</h3>
+                    <p>Nurturing the future leaders in academia, information technology, industry and entrepreneurial pursuit, through a contemporary curriculum of theory and application that develops the ability to solve problems individually and in teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PEO, PO, PSO Section -->
+    <section id="peo-po-pso" class="dept-content-section">
+        <div class="container">
+            <h2 class="section-title">Program Educational Objectives & Outcomes</h2>
+            <p class="section-subtitle">Defining the goals and outcomes of our academic programs</p>
+
+            <div class="objectives-list">
+                <div class="objective-item">
+                    <div class="objective-badge">PEO1</div>
+                    <div class="objective-content">
+                        <h4>Professional Excellence</h4>
+                        <p>Graduates will have successful careers in computer science and engineering or related fields, and will contribute effectively in multidisciplinary teams.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-badge">PEO2</div>
+                    <div class="objective-content">
+                        <h4>Leadership & Communication</h4>
+                        <p>Graduates will demonstrate leadership qualities, communicate effectively, and engage in lifelong learning to adapt to changing technologies.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-badge">PEO3</div>
+                    <div class="objective-content">
+                        <h4>Advanced Studies & Innovation</h4>
+                        <p>Graduates will pursue advanced studies, research, or entrepreneurial endeavors in computer science and engineering.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-badge">PO1</div>
+                    <div class="objective-content">
+                        <h4>Engineering Knowledge</h4>
+                        <p>Apply knowledge of mathematics, science, and engineering fundamentals to solve complex engineering problems.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-badge">PO2</div>
+                    <div class="objective-content">
+                        <h4>Problem Analysis</h4>
+                        <p>Identify, formulate, and analyze complex engineering problems using principles of mathematics and engineering sciences.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-badge">PO3</div>
+                    <div class="objective-content">
+                        <h4>Design/Development of Solutions</h4>
+                        <p>Design solutions for complex engineering problems considering public health, safety, and cultural aspects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="dept-content-section bg-gradient">
+        <div class="container">
+            <h2 class="section-title">Our Faculty</h2>
+            <p class="section-subtitle">Meet our dedicated team of experienced educators and researchers</p>
+
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Faculty" class="faculty-image">
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Dr. Rajesh Kumar</h3>
+                        <p class="faculty-designation">Professor & HOD</p>
+                        <p class="faculty-qualification">Ph.D. in Computer Science</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> rajesh.kumar@gpcet.edu</span>
+                            <span><i class="fas fa-phone"></i> +91 98765 43210</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Faculty" class="faculty-image">
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Dr. Priya Sharma</h3>
+                        <p class="faculty-designation">Associate Professor</p>
+                        <p class="faculty-qualification">Ph.D. in Artificial Intelligence</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> priya.sharma@gpcet.edu</span>
+                            <span><i class="fas fa-phone"></i> +91 98765 43211</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" alt="Faculty" class="faculty-image">
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Dr. Amit Patel</h3>
+                        <p class="faculty-designation">Associate Professor</p>
+                        <p class="faculty-qualification">Ph.D. in Data Science</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> amit.patel@gpcet.edu</span>
+                            <span><i class="fas fa-phone"></i> +91 98765 43212</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Faculty" class="faculty-image">
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Dr. Sneha Reddy</h3>
+                        <p class="faculty-designation">Assistant Professor</p>
+                        <p class="faculty-qualification">Ph.D. in Machine Learning</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> sneha.reddy@gpcet.edu</span>
+                            <span><i class="fas fa-phone"></i> +91 98765 43213</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratories Section -->
+    <section id="laboratories" class="dept-content-section">
+        <div class="container">
+            <h2 class="section-title">Our Laboratories</h2>
+            <p class="section-subtitle">State-of-the-art facilities for hands-on learning and research</p>
+
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Lab" class="lab-image">
+                    <div class="lab-content">
+                        <h3 class="lab-title">Programming Laboratory</h3>
+                        <p class="lab-description">Equipped with latest computers and software for programming practice in C, C++, Java, Python, and other languages.</p>
+                        <ul class="lab-features">
+                            <li><i class="fas fa-check-circle"></i> 60 High-performance workstations</li>
+                            <li><i class="fas fa-check-circle"></i> Latest IDEs and compilers</li>
+                            <li><i class="fas fa-check-circle"></i> High-speed internet connectivity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop" alt="Lab" class="lab-image">
+                    <div class="lab-content">
+                        <h3 class="lab-title">AI & Machine Learning Lab</h3>
+                        <p class="lab-description">Advanced lab with GPU-enabled systems for artificial intelligence and machine learning research and projects.</p>
+                        <ul class="lab-features">
+                            <li><i class="fas fa-check-circle"></i> GPU-enabled workstations</li>
+                            <li><i class="fas fa-check-circle"></i> TensorFlow, PyTorch, Keras</li>
+                            <li><i class="fas fa-check-circle"></i> Cloud computing access</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop" alt="Lab" class="lab-image">
+                    <div class="lab-content">
+                        <h3 class="lab-title">Networking Laboratory</h3>
+                        <p class="lab-description">Comprehensive networking lab with routers, switches, and network simulation tools for practical training.</p>
+                        <ul class="lab-features">
+                            <li><i class="fas fa-check-circle"></i> Cisco routers and switches</li>
+                            <li><i class="fas fa-check-circle"></i> Network simulation software</li>
+                            <li><i class="fas fa-check-circle"></i> Wireless networking equipment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=400&fit=crop" alt="Lab" class="lab-image">
+                    <div class="lab-content">
+                        <h3 class="lab-title">Database Management Lab</h3>
+                        <p class="lab-description">Dedicated lab for database design, implementation, and management with industry-standard DBMS software.</p>
+                        <ul class="lab-features">
+                            <li><i class="fas fa-check-circle"></i> Oracle, MySQL, MongoDB</li>
+                            <li><i class="fas fa-check-circle"></i> Data warehousing tools</li>
+                            <li><i class="fas fa-check-circle"></i> Big data analytics platforms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placements Section -->
+    <section id="placements" class="dept-content-section bg-gradient">
+        <div class="container">
+            <h2 class="section-title">Placements</h2>
+            <p class="section-subtitle">Our students are recruited by leading companies worldwide</p>
+
+            <div class="content-card">
+                <h3>Placement Highlights</h3>
+                <p>The Department of Computer Science and Engineering has an excellent placement record with students being recruited by top IT companies and startups. Our dedicated placement cell works tirelessly to ensure maximum opportunities for our students.</p>
+                
+                <p>Students are trained in technical skills, soft skills, aptitude, and interview preparation through various training programs and workshops conducted throughout the year.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-percentage"></i>
+                    <h4>95%</h4>
+                    <p>Placement Rate</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h4>12 LPA</h4>
+                    <p>Highest Package</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>5.5 LPA</h4>
+                    <p>Average Package</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-building"></i>
+                    <h4>50+</h4>
+                    <p>Companies Visited</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GPCET</h3>
+                    <p>Gokula Krishna College of Engineering & Technology</p>
+                    <p>Excellence in Engineering Education</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="../news-events.html">News & Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Sullurpeta, Andhra Pradesh</p>
+                    <p><i class="fas fa-phone"></i> +91 123-456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@gpcet.edu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GPCET. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Department Tab Navigation
+        document.querySelectorAll('.dept-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.dept-tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Scroll to section
+                const sectionId = this.dataset.section;
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const offset = 100;
+                    const elementPosition = section.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight active tab on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.dept-content-section');
+            const tabs = document.querySelectorAll('.dept-tab');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.section === current) {
+                    tab.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

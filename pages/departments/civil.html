@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineering - GPCET</title>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Two-Row Header Structure -->
+    <header class="unified-header">
+        <!-- Top Row: Accreditation, Contact, Social -->
+        <div class="header-top-row">
+            <div class="header-container">
+                <div class="accreditation-logos">
+                    <div class="accreditation-item">
+                        <img src="../../uploads/naac-logo.png" alt="NAAC Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NAAC A+</span>
+                    </div>
+                    <div class="accreditation-item">
+                        <img src="../../uploads/nba-logo.png" alt="NBA Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NBA</span>
+                    </div>
+                </div>
+                <div class="header-contact-social">
+                    <div class="header-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 123-456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@gpcet.edu</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Logo and Navigation -->
+        <div class="header-bottom-row">
+            <div class="header-container">
+                <div class="nav-logo">
+                    <img src="../../uploads/gpcet-logo.png" alt="GPCET Logo" class="logo-img">
+                    <h2><a href="../../index.html" style="text-decoration: none; color: inherit;">GPCET</a></h2>
+                </div>
+                
+                <nav class="header-nav">
+                    <ul class="nav-menu">
+                        <li><a href="../../index.html" class="nav-link home-link">HOME</a></li>
+                        <li><a href="../about.html" class="nav-link">ABOUT US</a></li>
+                        <li><a href="#academics" class="nav-link">ACADEMICS</a></li>
+                        <li class="dropdown">
+                            <a href="#departments" class="nav-link dropdown-toggle active">DEPARTMENTS <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="cse.html">Computer Science & Engineering</a></li>
+                                <li><a href="mechanical.html">Mechanical Engineering</a></li>
+                                <li><a href="eee.html">Electrical & Electronics Engineering</a></li>
+                                <li><a href="civil.html">Civil Engineering</a></li>
+                                <li><a href="ece.html">Electronics & Communication Engineering</a></li>
+                                <li><a href="chemical.html">Chemical Engineering</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#placements" class="nav-link">PLACEMENTS</a></li>
+                        <li><a href="#research" class="nav-link">RESEARCH</a></li>
+                        <li class="dropdown">
+                            <a href="#student-resources" class="nav-link dropdown-toggle">STUDENT RESOURCES <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="../news-events.html">News & Events</a></li>
+                                <li><a href="#library">Library</a></li>
+                                <li><a href="#hostel">Hostel</a></li>
+                                <li><a href="#sports">Sports & Recreation</a></li>
+                                <li><a href="#clubs">Student Clubs</a></li>
+                                <li><a href="#calendar">Academic Calendar</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#contact" class="nav-link dropdown-toggle">CONTACT US <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#contact">Contact Information</a></li>
+                                <li><a href="#directions">Directions</a></li>
+                                <li><a href="#admissions-contact">Admissions Office</a></li>
+                                <li><a href="#faculty-contact">Faculty Directory</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Ticker Marquee -->
+    <div class="news-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Latest News</span>
+            </div>
+            <div class="ticker-content">
+                <div class="ticker-text" id="ticker-text">
+                    <span class="ticker-item">🎓 Admissions open for Academic Year 2024-25 - Apply Now!</span>
+                    <span class="ticker-item">🏆 GPCET students win National Level Technical Competition</span>
+                    <span class="ticker-item">📚 New Research Lab inaugurated in Computer Science Department</span>
+                    <span class="ticker-item">🌟 Placement Drive 2024 - 95% students placed in top companies</span>
+                    <span class="ticker-item">🔬 International Conference on Innovation & Technology - March 2024</span>
+                </div>
+            </div>
+            <div class="ticker-controls">
+                <button class="ticker-pause" id="ticker-pause" title="Pause/Play">
+                    <i class="fas fa-pause"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Civil Engineering</h1>
+            <p>Building Tomorrow's Infrastructure Today</p>
+        </div>
+    </section>
+
+    <!-- Department Navigation -->
+    <section class="dept-navigation">
+        <div class="container">
+            <nav class="dept-nav">
+                <ul class="dept-nav-menu">
+                    <li><a href="#about" class="dept-nav-link active">About Department</a></li>
+                    <li><a href="#vision-mission" class="dept-nav-link">Vision & Mission</a></li>
+                    <li><a href="#peo-po-pso" class="dept-nav-link">PEO's, PO's & PSO's</a></li>
+                    <li><a href="#faculty" class="dept-nav-link">Faculty</a></li>
+                    <li><a href="#laboratories" class="dept-nav-link">Laboratories</a></li>
+                    <li><a href="#events" class="dept-nav-link">Events</a></li>
+                    <li><a href="#activities" class="dept-nav-link">Student Activities</a></li>
+                    <li><a href="#resources" class="dept-nav-link">Online Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- About Department Section -->
+    <section id="about" class="dept-section">
+        <div class="container">
+            <div class="dept-content">
+                <div class="dept-main">
+                    <h2>About Department</h2>
+                    <div class="dept-description">
+                        <p>The Department of Civil Engineering at GPCET is one of the founding departments, established with the mission to create competent civil engineers who can contribute to the nation's infrastructure development. The department is accredited by NBA and maintains high standards in education and research.</p>
+                        
+                        <p>Our comprehensive curriculum covers all major areas of civil engineering including structural engineering, geotechnical engineering, transportation engineering, water resources engineering, and environmental engineering. We emphasize practical learning through well-equipped laboratories and field work.</p>
+                        
+                        <p>The department has strong industry connections with construction companies, consulting firms, and government organizations. Our graduates are employed in various sectors including construction, infrastructure development, project management, and research organizations.</p>
+                    </div>
+
+                    <div class="dept-highlights">
+                        <div class="highlight-card">
+                            <i class="fas fa-users"></i>
+                            <h4>120</h4>
+                            <p>UG Intake</p>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>18</h4>
+                            <p>PG Intake</p>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h4>1985</h4>
+                            <p>Established</p>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fas fa-award"></i>
+                            <h4>NBA</h4>
+                            <p>Accredited</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-sidebar">
+                    <div class="sidebar-card">
+                        <h3>Quick Links</h3>
+                        <ul class="quick-links">
+                            <li><a href="#syllabus"><i class="fas fa-book"></i> Syllabus</a></li>
+                            <li><a href="#timetable"><i class="fas fa-clock"></i> Time Table</a></li>
+                            <li><a href="#results"><i class="fas fa-chart-bar"></i> Results</a></li>
+                            <li><a href="#placements"><i class="fas fa-briefcase"></i> Placements</a></li>
+                            <li><a href="#research"><i class="fas fa-microscope"></i> Research</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Department Stats</h3>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Faculty Members</span>
+                                <span class="stat-value">22+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Research Papers</span>
+                                <span class="stat-value">110+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Industry Partners</span>
+                                <span class="stat-value">18+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Placement Rate</span>
+                                <span class="stat-value">88%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision-mission" class="dept-section bg-light">
+        <div class="container">
+            <div class="vision-mission-grid">
+                <div class="vision-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Vision</h3>
+                    <p>To be a premier department in civil engineering education and research, contributing to sustainable infrastructure development and creating globally competent engineers who serve society.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Mission</h3>
+                    <p>To provide comprehensive civil engineering education with emphasis on practical learning, research, and innovation in infrastructure development, while fostering ethical values and environmental consciousness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratories Section -->
+    <section id="laboratories" class="dept-section">
+        <div class="container">
+            <h2>Laboratories</h2>
+            <div class="labs-grid">
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4>Structural Engineering Lab</h4>
+                    <p>Advanced laboratory for testing concrete, steel, and composite materials with modern testing equipment.</p>
+                    <ul class="lab-features">
+                        <li>Universal Testing Machine</li>
+                        <li>Concrete Testing Equipment</li>
+                        <li>Steel Testing Apparatus</li>
+                    </ul>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h4>Geotechnical Engineering Lab</h4>
+                    <p>Comprehensive soil testing laboratory with equipment for soil classification and strength testing.</p>
+                    <ul class="lab-features">
+                        <li>Triaxial Testing Machine</li>
+                        <li>Direct Shear Test Apparatus</li>
+                        <li>Consolidation Test Setup</li>
+                    </ul>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h4>Fluid Mechanics Lab</h4>
+                    <p>Well-equipped laboratory for studying fluid properties, flow measurement, and hydraulic systems.</p>
+                    <ul class="lab-features">
+                        <li>Flow Measurement Devices</li>
+                        <li>Pump Testing Setup</li>
+                        <li>Hydraulic Bench</li>
+                    </ul>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h4>Transportation Engineering Lab</h4>
+                    <p>Modern laboratory for highway materials testing and traffic engineering studies.</p>
+                    <ul class="lab-features">
+                        <li>Marshall Stability Test</li>
+                        <li>CBR Testing Equipment</li>
+                        <li>Aggregate Testing Setup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GPCET</h3>
+                    <p>Pioneering Innovative Education - Empowering future engineers with quality education and innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="civil.html">Departments</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="../news-events.html">News & Events</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GPCET. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Department page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Department navigation smooth scroll
+            const deptNavLinks = document.querySelectorAll('.dept-nav-link');
+            deptNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        // Remove active class from all nav links
+                        deptNavLinks.forEach(navLink => navLink.classList.remove('active'));
+                        // Add active class to clicked link
+                        link.classList.add('active');
+                        
+                        // Smooth scroll to target section
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

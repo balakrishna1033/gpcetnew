@@ -1,0 +1,100 @@
+{
+  "news": [
+    {
+      "id": 1,
+      "title": "New AI Research Lab Inaugurated",
+      "content": "Our college has inaugurated a state-of-the-art artificial intelligence research facility equipped with the latest GPU clusters, quantum computing simulators, and advanced machine learning frameworks. The lab will focus on cutting-edge research in deep learning, natural language processing, and computer vision.",
+      "date": "2024-01-15",
+      "category": "Research",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=200&fit=crop",
+      "author": "Dr. Sarah Johnson"
+    },
+    {
+      "id": 2,
+      "title": "Students Win National Robotics Competition",
+      "content": "Our robotics team 'TechBots' has secured first place in the National Engineering Robotics Competition 2024, competing against 150+ teams from across the country. Their autonomous navigation robot impressed judges with its innovative design and flawless performance.",
+      "date": "2024-01-10",
+      "category": "Achievement",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=200&fit=crop",
+      "author": "Prof. Michael Chen"
+    },
+    {
+      "id": 3,
+      "title": "Industry Partnership with Tech Giants",
+      "content": "We are excited to announce new strategic partnerships with leading technology companies including Google, Microsoft, and Amazon. These collaborations will provide our students with exclusive internship opportunities, industry mentorship, and direct placement opportunities.",
+      "date": "2024-01-05",
+      "category": "Partnership",
+      "image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop",
+      "author": "Dean of Engineering"
+    },
+    {
+      "id": 4,
+      "title": "Green Campus Initiative Launched",
+      "content": "Our comprehensive sustainability program aims to make the campus carbon neutral by 2030. The initiative includes solar panel installations, rainwater harvesting systems, waste management programs, and green building certifications for all new constructions.",
+      "date": "2023-12-20",
+      "category": "Sustainability",
+      "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=200&fit=crop",
+      "author": "Environmental Committee"
+    },
+    {
+      "id": 5,
+      "title": "International Student Exchange Program",
+      "content": "We have launched an international student exchange program with partner universities in Germany, Japan, and Canada. This program offers our students the opportunity to study abroad for a semester and gain global exposure in their field of study.",
+      "date": "2023-12-15",
+      "category": "International",
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=200&fit=crop",
+      "author": "International Relations Office"
+    },
+    {
+      "id": 6,
+      "title": "New Startup Incubation Center Opens",
+      "content": "The college has opened a new startup incubation center to support student entrepreneurs. The facility provides mentorship, funding opportunities, and workspace for innovative startups. Already, 15 student startups have been selected for the first cohort.",
+      "date": "2023-12-10",
+      "category": "Innovation",
+      "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&h=200&fit=crop",
+      "author": "Innovation Cell"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Annual Tech Fest 2024",
+      "description": "Three-day technical festival featuring competitions, workshops, and industry talks",
+      "date": "2024-03-15",
+      "endDate": "2024-03-17",
+      "location": "Main Campus",
+      "category": "Festival",
+      "registrationOpen": true
+    },
+    {
+      "id": 2,
+      "title": "Industry Expert Lecture Series",
+      "description": "Weekly lectures by industry experts on emerging technologies",
+      "date": "2024-02-01",
+      "endDate": "2024-04-30",
+      "location": "Auditorium",
+      "category": "Lecture",
+      "registrationOpen": true
+    },
+    {
+      "id": 3,
+      "title": "Hackathon 2024",
+      "description": "48-hour coding marathon with exciting prizes and internship opportunities",
+      "date": "2024-02-20",
+      "endDate": "2024-02-22",
+      "location": "Computer Center",
+      "category": "Competition",
+      "registrationOpen": true
+    },
+    {
+      "id": 4,
+      "title": "Career Fair 2024",
+      "description": "Meet with top recruiters and explore career opportunities",
+      "date": "2024-04-10",
+      "endDate": "2024-04-11",
+      "location": "Sports Complex",
+      "category": "Career",
+      "registrationOpen": false
+    }
+  ]
+}
