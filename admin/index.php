@@ -1,15 +1,7 @@
 <?php
-session_start();
-require_once '../config/database.php';
-
-// Simple authentication check
-if (!isset($_SESSION['admin_logged_in'])) {
-    header('Location: login.php');
-    exit;
-}
-
-$database = new Database();
-$conn = $database->getConnection();
+$page_title = "Dashboard";
+$page_heading = "Dashboard";
+include 'includes/admin-header.php';
 
 // Get dashboard statistics
 try {
@@ -47,43 +39,6 @@ try {
     $error = "Database error: " . $e->getMessage();
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - TechEng College</title>
-    <link rel="stylesheet" href="../styles/main.css">
-    <link rel="stylesheet" href="admin-styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-</head>
-<body class="admin-body">
-    <div class="admin-container">
-        <!-- Sidebar -->
-        <nav class="admin-sidebar">
-            <div class="admin-logo">
-                <h2>TechEng Admin</h2>
-            </div>
-            <ul class="admin-nav">
-                <li><a href="index.php" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                <li><a href="news.php"><i class="fas fa-newspaper"></i> News</a></li>
-                <li><a href="events.php"><i class="fas fa-calendar"></i> Events</a></li>
-                <li><a href="departments.php"><i class="fas fa-building"></i> Departments</a></li>
-                <li><a href="messages.php"><i class="fas fa-envelope"></i> Messages <?php if($msgCount > 0) echo "<span class='badge'>$msgCount</span>"; ?></a></li>
-                <li><a href="subscribers.php"><i class="fas fa-users"></i> Subscribers</a></li>
-                <li><a href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-            </ul>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="admin-main">
-            <div class="admin-header">
-                <h1>Dashboard</h1>
-                <div class="admin-user">
-                    <span>Welcome, <?php echo $_SESSION['admin_name'] ?? 'Admin'; ?></span>
-                </div>
-            </div>
 
             <?php if (isset($error)): ?>
                 <div class="alert alert-error"><?php echo $error; ?></div>
@@ -167,6 +122,41 @@ try {
         </main>
     </div>
 
-    <script src="admin-script.js"></script>
-</body>
-</html>
+    <script>
+        // Load recent activity via AJAX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load recent news
+            fetch('../api/news.php?limit=5')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.news) {
+                        const newsContainer = document.getElementById('recent-news');
+                        newsContainer.innerHTML = data.news.map(item => `
+                            <div class="activity-item">
+                                <h4>${item.title}</h4>
+                                <p>Published ${new Date(item.published_date).toLocaleDateString()}</p>
+                            </div>
+                        `).join('');
+                    }
+                })
+                .catch(error => console.error('Error loading news:', error));
+                
+            // Load recent events
+            fetch('../api/events.php?limit=5')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.events) {
+                        const eventsContainer = document.getElementById('recent-events');
+                        eventsContainer.innerHTML = data.events.map(item => `
+                            <div class="activity-item">
+                                <h4>${item.title}</h4>
+                                <p>${new Date(item.start_date).toLocaleDateString()}</p>
+                            </div>
+                        `).join('');
+                    }
+                })
+                .catch(error => console.error('Error loading events:', error));
+        });
+    </script>
+
+<?php include 'includes/admin-footer.php'; ?>

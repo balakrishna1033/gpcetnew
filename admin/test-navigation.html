@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - GPCET</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Two-Row Header Structure -->
+    <header class="unified-header">
+        <!-- Top Row: Accreditation, Contact, Social -->
+        <div class="header-top-row">
+            <div class="header-container">
+                <div class="accreditation-logos">
+                    <div class="accreditation-item">
+                        <img src="uploads/naac-logo.png" alt="NAAC Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NAAC A+</span>
+                    </div>
+                    <div class="accreditation-item">
+                        <img src="uploads/nba-logo.png" alt="NBA Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NBA</span>
+                    </div>
+                </div>
+                <div class="header-contact-social">
+                    <div class="header-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 123-456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@gpcet.edu</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Logo and Navigation -->
+        <div class="header-bottom-row">
+            <div class="header-container">
+                <div class="nav-logo">
+                    <img src="uploads/gpcet-logo.png" alt="GPCET Logo" class="logo-img">
+                    <h2>GPCET</h2>
+                </div>
+                
+                <nav class="header-nav">
+                    <ul class="nav-menu">
+                        <li><a href="#home" class="nav-link home-link">HOME</a></li>
+                        <li><a href="#about" class="nav-link">ABOUT US</a></li>
+                        <li><a href="#academics" class="nav-link">ACADEMICS</a></li>
+                        <li class="dropdown">
+                            <a href="#departments" class="nav-link dropdown-toggle">DEPARTMENTS <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="pages/departments/cse.html">Computer Science & Engineering</a></li>
+                                <li><a href="pages/departments/mechanical.html">Mechanical Engineering</a></li>
+                                <li><a href="pages/departments/eee.html">Electrical & Electronics Engineering</a></li>
+                                <li><a href="pages/departments/civil.html">Civil Engineering</a></li>
+                                <li><a href="pages/departments/ece.html">Electronics & Communication Engineering</a></li>
+                                <li><a href="pages/departments/chemical.html">Chemical Engineering</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#placements" class="nav-link">PLACEMENTS</a></li>
+                        <li><a href="#research" class="nav-link">RESEARCH</a></li>
+                        <li class="dropdown">
+                            <a href="#student-resources" class="nav-link dropdown-toggle">STUDENT RESOURCES <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="pages/news-events.html">News & Events</a></li>
+                                <li><a href="#library">Library</a></li>
+                                <li><a href="#hostel">Hostel</a></li>
+                                <li><a href="#sports">Sports & Recreation</a></li>
+                                <li><a href="#clubs">Student Clubs</a></li>
+                                <li><a href="#calendar">Academic Calendar</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#contact" class="nav-link dropdown-toggle">CONTACT US <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#contact">Contact Information</a></li>
+                                <li><a href="#directions">Directions</a></li>
+                                <li><a href="#admissions-contact">Admissions Office</a></li>
+                                <li><a href="#faculty-contact">Faculty Directory</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Ticker Marquee -->
+    <div class="news-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Latest News</span>
+            </div>
+            <div class="ticker-content">
+                <div class="ticker-text" id="ticker-text">
+                    <span class="ticker-item">🎓 Admissions open for Academic Year 2024-25 - Apply Now!</span>
+                    <span class="ticker-item">🏆 GPCET students win National Level Technical Competition</span>
+                    <span class="ticker-item">📚 New Research Lab inaugurated in Computer Science Department</span>
+                    <span class="ticker-item">🌟 Placement Drive 2024 - 95% students placed in top companies</span>
+                    <span class="ticker-item">🔬 International Conference on Innovation & Technology - March 2024</span>
+                </div>
+            </div>
+            <div class="ticker-controls">
+                <button class="ticker-pause" id="ticker-pause" title="Pause/Play">
+                    <i class="fas fa-pause"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Content -->
+    <div style="margin-top: 120px; padding: 50px; text-align: center;">
+        <h1>Unified Header Navigation Test</h1>
+        <p>Test the unified header with integrated logo, accreditation badges, navigation menu, and contact information.</p>
+        <p>On mobile devices, click the hamburger menu to access the navigation options.</p>
+        
+        <div style="margin-top: 50px;">
+            <h2>Features Implemented:</h2>
+            <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+                <li>✅ Unified header combining all elements in one bar</li>
+                <li>✅ Left: GPCET logo with NAAC and NBA accreditation badges</li>
+                <li>✅ Center: Complete navigation menu with dropdowns</li>
+                <li>✅ Right: Contact information and social media links</li>
+                <li>✅ HOME button with special blue styling</li>
+                <li>✅ Dropdown menus for DEPARTMENTS, STUDENT RESOURCES, and CONTACT US</li>
+                <li>✅ News ticker positioned below unified header</li>
+                <li>✅ Smooth hover animations and transitions</li>
+                <li>✅ Mobile-responsive hamburger menu</li>
+                <li>✅ Compact design maximizing content space</li>
+                <li>✅ Professional integrated layout</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

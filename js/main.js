@@ -7,11 +7,63 @@ hamburger.addEventListener('click', () => {
     navMenu.classList.toggle('active');
 });
 
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+// Dropdown functionality for mobile
+function initializeDropdowns() {
+    const dropdowns = document.querySelectorAll('.dropdown');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.dropdown-toggle');
+        const menu = dropdown.querySelector('.dropdown-menu');
+        
+        if (toggle && menu) {
+            toggle.addEventListener('click', (e) => {
+                // On mobile, prevent default and toggle dropdown
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                    
+                    // Close other dropdowns
+                    dropdowns.forEach(otherDropdown => {
+                        if (otherDropdown !== dropdown) {
+                            otherDropdown.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }
+    });
+}
+
+// Close mobile menu when clicking on a link (except dropdown toggles)
+document.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(n => n.addEventListener('click', () => {
     hamburger.classList.remove('active');
     navMenu.classList.remove('active');
+    // Close all dropdowns
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        dropdown.classList.remove('active');
+    });
 }));
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+    }
+});
+
+// Handle window resize
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        // Close mobile menu and dropdowns on desktop
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+    }
+});
 
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -56,6 +108,9 @@ const API_BASE_URL = 'api/';
 // Global data storage
 let departments = [];
 let newsData = [];
+let banners = [];
+let currentSlide = 0;
+let slideInterval;
 
 // API Functions
 async function fetchDepartments() {
@@ -109,6 +164,23 @@ async function submitContactForm(formData) {
     }
 }
 
+async function fetchBanners() {
+    try {
+        const response = await fetch(API_BASE_URL + 'banners.php?active_only=true');
+        const result = await response.json();
+        if (result.success) {
+            banners = result.data;
+            return banners;
+        } else {
+            console.error('Failed to fetch banners:', result.message);
+            return [];
+        }
+    } catch (error) {
+        console.error('Error fetching banners:', error);
+        return [];
+    }
+}
+
 async function subscribeNewsletter(email, name = '') {
     try {
         const response = await fetch(API_BASE_URL + 'newsletter.php', {
@@ -123,6 +195,146 @@ async function subscribeNewsletter(email, name = '') {
     } catch (error) {
         console.error('Error subscribing to newsletter:', error);
         return { success: false, message: 'Network error occurred' };
+    }
+}
+
+// Load banners dynamically
+async function loadBanners() {
+    const bannersData = await fetchBanners();
+    
+    if (bannersData.length === 0) {
+        // Fallback to static hero if no banners
+        showStaticHero();
+        return;
+    }
+    
+    const slidesContainer = document.getElementById('banner-slides');
+    const dotsContainer = document.getElementById('slider-dots');
+    
+    if (!slidesContainer || !dotsContainer) return;
+    
+    // Clear existing content
+    slidesContainer.innerHTML = '';
+    dotsContainer.innerHTML = '';
+    
+    // Create slides
+    bannersData.forEach((banner, index) => {
+        // Create slide
+        const slide = document.createElement('div');
+        slide.className = `slide ${index === 0 ? 'active' : ''}`;
+        slide.style.backgroundImage = `url(${banner.image_url})`;
+        
+        slide.innerHTML = `
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h1 class="slide-title">${banner.title}</h1>
+                ${banner.subtitle ? `<h2 class="slide-subtitle">${banner.subtitle}</h2>` : ''}
+                ${banner.description ? `<p class="slide-description">${banner.description}</p>` : ''}
+                ${banner.button_text && banner.button_url ? 
+                    `<div class="slide-buttons">
+                        <a href="${banner.button_url}" class="btn btn-primary">${banner.button_text}</a>
+                    </div>` : ''
+                }
+            </div>
+        `;
+        
+        slidesContainer.appendChild(slide);
+        
+        // Create dot
+        const dot = document.createElement('button');
+        dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
+        dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+    
+    // Initialize slider if more than one banner
+    if (bannersData.length > 1) {
+        initializeSlider();
+    }
+}
+
+function showStaticHero() {
+    const heroSlider = document.querySelector('.hero-slider');
+    if (heroSlider) {
+        heroSlider.innerHTML = `
+            <div class="static-hero">
+                <div class="hero-content">
+                    <h1>Pioneering Innovative Education</h1>
+                    <p>GPCET - Excellence in technical education, innovation, and research</p>
+                    <div class="hero-buttons">
+                        <a href="#admissions" class="btn btn-primary">Apply Now</a>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function initializeSlider() {
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    
+    if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            goToSlide(currentSlide - 1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            goToSlide(currentSlide + 1);
+        });
+    }
+    
+    // Auto-play slider
+    startAutoPlay();
+    
+    // Pause on hover
+    const sliderContainer = document.querySelector('.slider-container');
+    if (sliderContainer) {
+        sliderContainer.addEventListener('mouseenter', stopAutoPlay);
+        sliderContainer.addEventListener('mouseleave', startAutoPlay);
+    }
+}
+
+function goToSlide(index) {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    
+    if (slides.length === 0) return;
+    
+    // Handle wrap-around
+    if (index >= slides.length) {
+        index = 0;
+    } else if (index < 0) {
+        index = slides.length - 1;
+    }
+    
+    // Update current slide
+    currentSlide = index;
+    
+    // Update slides
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+    });
+    
+    // Update dots
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+    });
+}
+
+function startAutoPlay() {
+    stopAutoPlay(); // Clear any existing interval
+    slideInterval = setInterval(() => {
+        goToSlide(currentSlide + 1);
+    }, 5000); // Change slide every 5 seconds
+}
+
+function stopAutoPlay() {
+    if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
     }
 }
 
@@ -257,6 +469,13 @@ const observer = new IntersectionObserver((entries) => {
 
 // Initialize animations and dynamic content when DOM is loaded
 document.addEventListener('DOMContentLoaded', async () => {
+    // Initialize dropdown functionality
+    initializeDropdowns();
+    
+    // Initialize news ticker
+    initializeNewsTicker();
+    
+    await loadBanners();
     await loadDepartments();
     await loadNews();
     
@@ -268,6 +487,59 @@ document.addEventListener('DOMContentLoaded', async () => {
         observer.observe(el);
     });
 });
+
+// News Ticker Functionality
+function initializeNewsTicker() {
+    const tickerText = document.getElementById('ticker-text');
+    const pauseBtn = document.getElementById('ticker-pause');
+    let isPaused = false;
+    
+    if (pauseBtn && tickerText) {
+        pauseBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            
+            if (isPaused) {
+                tickerText.classList.add('paused');
+                pauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                pauseBtn.title = 'Play';
+            } else {
+                tickerText.classList.remove('paused');
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                pauseBtn.title = 'Pause';
+            }
+        });
+    }
+    
+    // Load dynamic ticker content
+    loadTickerNews();
+}
+
+// Load ticker news from API
+async function loadTickerNews() {
+    try {
+        const response = await fetch(API_BASE_URL + 'ticker.php?active_only=true&limit=10');
+        const result = await response.json();
+        
+        if (result.success && result.data.length > 0) {
+            const tickerText = document.getElementById('ticker-text');
+            if (tickerText) {
+                // Clear existing content
+                tickerText.innerHTML = '';
+                
+                // Add ticker items
+                result.data.forEach(item => {
+                    const tickerItem = document.createElement('span');
+                    tickerItem.className = 'ticker-item';
+                    tickerItem.textContent = item.text;
+                    tickerText.appendChild(tickerItem);
+                });
+            }
+        }
+    } catch (error) {
+        console.log('Using default ticker content - API not available');
+        // Keep the default ticker content if API fails
+    }
+}
 
 // Search functionality (can be extended)
 function searchContent(query) {

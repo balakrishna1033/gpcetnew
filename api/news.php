@@ -46,6 +46,7 @@ class NewsAPI {
             $category = isset($_GET['category']) ? $_GET['category'] : '';
             $search = isset($_GET['search']) ? $_GET['search'] : '';
             $featured = isset($_GET['featured']) ? $_GET['featured'] : '';
+            $ticker = isset($_GET['ticker']) ? $_GET['ticker'] : '';
             
             $offset = ($page - 1) * $limit;
             
@@ -65,6 +66,12 @@ class NewsAPI {
             
             if ($featured === 'true') {
                 $whereConditions[] = "featured = 1";
+            }
+            
+            // For ticker, get recent important news
+            if ($ticker === 'true') {
+                $whereConditions[] = "(featured = 1 OR category IN ('announcement', 'achievement', 'admission'))";
+                $limit = min($limit, 10); // Limit ticker items
             }
             
             $whereClause = implode(' AND ', $whereConditions);

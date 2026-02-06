@@ -1,0 +1,167 @@
+{
+  "departments": [
+    {
+      "id": "cse",
+      "name": "Computer Science & Engineering",
+      "description": "Leading the digital revolution with cutting-edge curriculum in AI, ML, and software development.",
+      "head": "Dr. Sarah Johnson",
+      "faculty": 45,
+      "students": 800,
+      "programs": ["B.Tech CSE", "M.Tech CSE", "PhD CSE"],
+      "specializations": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Data Science",
+        "Cybersecurity",
+        "Software Engineering",
+        "Web Development"
+      ],
+      "facilities": [
+        "Advanced Computing Lab",
+        "AI Research Center",
+        "Software Development Lab",
+        "Cybersecurity Lab"
+      ],
+      "achievements": [
+        "Top placement record in tech companies",
+        "Multiple research publications in AI",
+        "Winner of national coding competitions"
+      ]
+    },
+    {
+      "id": "mech",
+      "name": "Mechanical Engineering",
+      "description": "Designing and manufacturing the machines that power our world.",
+      "head": "Dr. Michael Chen",
+      "faculty": 38,
+      "students": 650,
+      "programs": ["B.Tech Mechanical", "M.Tech Mechanical", "PhD Mechanical"],
+      "specializations": [
+        "Automotive Engineering",
+        "Robotics",
+        "Manufacturing",
+        "Thermal Engineering",
+        "Design Engineering"
+      ],
+      "facilities": [
+        "CAD/CAM Lab",
+        "Manufacturing Workshop",
+        "Robotics Lab",
+        "Thermal Engineering Lab"
+      ],
+      "achievements": [
+        "Industry partnerships with automotive giants",
+        "Patent awards for innovative designs",
+        "Excellence in manufacturing research"
+      ]
+    },
+    {
+      "id": "eee",
+      "name": "Electrical & Electronics Engineering",
+      "description": "Powering the future with innovations in electronics and electrical systems.",
+      "head": "Dr. Priya Sharma",
+      "faculty": 42,
+      "students": 720,
+      "programs": ["B.Tech EEE", "M.Tech EEE", "PhD EEE"],
+      "specializations": [
+        "Power Systems",
+        "Control Systems",
+        "Electronics",
+        "Renewable Energy",
+        "Smart Grids"
+      ],
+      "facilities": [
+        "Power Systems Lab",
+        "Electronics Lab",
+        "Control Systems Lab",
+        "Renewable Energy Lab"
+      ],
+      "achievements": [
+        "Leading research in renewable energy",
+        "Smart grid implementation projects",
+        "Industry collaboration in power sector"
+      ]
+    },
+    {
+      "id": "civil",
+      "name": "Civil Engineering",
+      "description": "Building sustainable infrastructure for tomorrow's cities.",
+      "head": "Dr. Robert Wilson",
+      "faculty": 35,
+      "students": 580,
+      "programs": ["B.Tech Civil", "M.Tech Civil", "PhD Civil"],
+      "specializations": [
+        "Structural Engineering",
+        "Environmental Engineering",
+        "Transportation Engineering",
+        "Geotechnical Engineering",
+        "Construction Management"
+      ],
+      "facilities": [
+        "Structural Testing Lab",
+        "Environmental Lab",
+        "Surveying Lab",
+        "Materials Testing Lab"
+      ],
+      "achievements": [
+        "Sustainable construction projects",
+        "Environmental impact research",
+        "Infrastructure development partnerships"
+      ]
+    },
+    {
+      "id": "ece",
+      "name": "Electronics & Communication Engineering",
+      "description": "Connecting the world through advanced communication technologies.",
+      "head": "Dr. Lisa Anderson",
+      "faculty": 40,
+      "students": 700,
+      "programs": ["B.Tech ECE", "M.Tech ECE", "PhD ECE"],
+      "specializations": [
+        "VLSI Design",
+        "Embedded Systems",
+        "Signal Processing",
+        "Communication Systems",
+        "IoT"
+      ],
+      "facilities": [
+        "VLSI Design Lab",
+        "Communication Lab",
+        "Embedded Systems Lab",
+        "Signal Processing Lab"
+      ],
+      "achievements": [
+        "Cutting-edge research in 5G technology",
+        "IoT innovation projects",
+        "Industry partnerships in telecommunications"
+      ]
+    },
+    {
+      "id": "chemical",
+      "name": "Chemical Engineering",
+      "description": "Transforming raw materials into valuable products through innovative processes.",
+      "head": "Dr. James Martinez",
+      "faculty": 28,
+      "students": 420,
+      "programs": ["B.Tech Chemical", "M.Tech Chemical", "PhD Chemical"],
+      "specializations": [
+        "Process Engineering",
+        "Petrochemicals",
+        "Biochemical Engineering",
+        "Environmental Engineering",
+        "Materials Science"
+      ],
+      "facilities": [
+        "Process Control Lab",
+        "Chemical Analysis Lab",
+        "Pilot Plant",
+        "Environmental Lab"
+      ],
+      "achievements": [
+        "Green chemistry research initiatives",
+        "Industry partnerships in petrochemicals",
+        "Environmental sustainability projects"
+      ]
+    }
+  ]
+}

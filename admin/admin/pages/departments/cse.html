@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science & Engineering - GPCET</title>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Two-Row Header Structure -->
+    <header class="unified-header">
+        <!-- Top Row: Accreditation, Contact, Social -->
+        <div class="header-top-row">
+            <div class="header-container">
+                <div class="accreditation-logos">
+                    <div class="accreditation-item">
+                        <img src="../../uploads/naac-logo.png" alt="NAAC Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NAAC A+</span>
+                    </div>
+                    <div class="accreditation-item">
+                        <img src="../../uploads/nba-logo.png" alt="NBA Accredited" class="accreditation-logo">
+                        <span class="accreditation-text">NBA</span>
+                    </div>
+                </div>
+                <div class="header-contact-social">
+                    <div class="header-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 123-456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@gpcet.edu</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Logo and Navigation -->
+        <div class="header-bottom-row">
+            <div class="header-container">
+                <div class="nav-logo">
+                    <img src="../../uploads/gpcet-logo.png" alt="GPCET Logo" class="logo-img">
+                    <h2><a href="../../index.html" style="text-decoration: none; color: inherit;">GPCET</a></h2>
+                </div>
+                
+                <nav class="header-nav">
+                    <ul class="nav-menu">
+                        <li><a href="../../index.html" class="nav-link home-link">HOME</a></li>
+                        <li><a href="../about.html" class="nav-link">ABOUT US</a></li>
+                        <li><a href="#academics" class="nav-link">ACADEMICS</a></li>
+                        <li class="dropdown">
+                            <a href="#departments" class="nav-link dropdown-toggle active">DEPARTMENTS <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="cse.html">Computer Science & Engineering</a></li>
+                                <li><a href="mechanical.html">Mechanical Engineering</a></li>
+                                <li><a href="eee.html">Electrical & Electronics Engineering</a></li>
+                                <li><a href="civil.html">Civil Engineering</a></li>
+                                <li><a href="ece.html">Electronics & Communication Engineering</a></li>
+                                <li><a href="chemical.html">Chemical Engineering</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#placements" class="nav-link">PLACEMENTS</a></li>
+                        <li><a href="#research" class="nav-link">RESEARCH</a></li>
+                        <li class="dropdown">
+                            <a href="#student-resources" class="nav-link dropdown-toggle">STUDENT RESOURCES <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="../news-events.html">News & Events</a></li>
+                                <li><a href="#library">Library</a></li>
+                                <li><a href="#hostel">Hostel</a></li>
+                                <li><a href="#sports">Sports & Recreation</a></li>
+                                <li><a href="#clubs">Student Clubs</a></li>
+                                <li><a href="#calendar">Academic Calendar</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#contact" class="nav-link dropdown-toggle">CONTACT US <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#contact">Contact Information</a></li>
+                                <li><a href="#directions">Directions</a></li>
+                                <li><a href="#admissions-contact">Admissions Office</a></li>
+                                <li><a href="#faculty-contact">Faculty Directory</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Ticker Marquee -->
+    <div class="news-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Latest News</span>
+            </div>
+            <div class="ticker-content">
+                <div class="ticker-text" id="ticker-text">
+                    <span class="ticker-item">🎓 Admissions open for Academic Year 2024-25 - Apply Now!</span>
+                    <span class="ticker-item">🏆 GPCET students win National Level Technical Competition</span>
+                    <span class="ticker-item">📚 New Research Lab inaugurated in Computer Science Department</span>
+                    <span class="ticker-item">🌟 Placement Drive 2024 - 95% students placed in top companies</span>
+                    <span class="ticker-item">🔬 International Conference on Innovation & Technology - March 2024</span>
+                </div>
+            </div>
+            <div class="ticker-controls">
+                <button class="ticker-pause" id="ticker-pause" title="Pause/Play">
+                    <i class="fas fa-pause"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Computer Science & Engineering</h1>
+            <p>Pioneering Innovation in Computing Technology</p>
+        </div>
+    </section>
+
+    <!-- Department Navigation -->
+    <section class="dept-navigation">
+        <div class="container">
+            <nav class="dept-nav">
+                <ul class="dept-nav-menu">
+                    <li><a href="#about" class="dept-nav-link active">About Department</a></li>
+                    <li><a href="#vision-mission" class="dept-nav-link">Vision & Mission</a></li>
+                    <li><a href="#peo-po-pso" class="dept-nav-link">PEO's, PO's & PSO's</a></li>
+                    <li><a href="#faculty" class="dept-nav-link">Faculty</a></li>
+                    <li><a href="#laboratories" class="dept-nav-link">Laboratories</a></li>
+                    <li><a href="#events" class="dept-nav-link">Events</a></li>
+                    <li><a href="#activities" class="dept-nav-link">Student Activities</a></li>
+                    <li><a href="#resources" class="dept-nav-link">Online Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- About Department Section -->
+    <section id="about" class="dept-section">
+        <div class="container">
+            <div class="dept-content">
+                <div class="dept-main">
+                    <h2>About Department</h2>
+                    <div class="dept-description">
+                        <p>The Department of Computer Science and Engineering (CSE) at GPCET symbolizes the GPCET tradition of excellence as a leader in computer science and engineering education and research. The Department is also accredited by National Board of Accreditation.</p>
+                        
+                        <p>CSE is in a period of exciting growth and opportunity. The department is dedicated to education, research and overall excellence. CSE Graduates capture leading appointments in IT service industries, as well as fuel the Internet, wireless communications, and cross-disciplinary IT Industries.</p>
+                        
+                        <p>The CSE program at GPCET was started in 2007. Recognized by AICTE and affiliated to JNTUA, Anantapuramu the current intake is 540 students. It also offers Post Graduate programme in Computer Science and Engineering with an intake of 18.</p>
+                    </div>
+
+                    <div class="dept-highlights">
+                        <div class="highlight-card">
+                            <i class="fas fa-users"></i>
+                            <h4>540</h4>
+                            <p>UG Intake</p>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>18</h4>
+                            <p>PG Intake</p>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h4>2007</h4>
+                            <p>Established</p>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fas fa-award"></i>
+                            <h4>NBA</h4>
+                            <p>Accredited</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dept-sidebar">
+                    <div class="sidebar-card">
+                        <h3>Quick Links</h3>
+                        <ul class="quick-links">
+                            <li><a href="#syllabus"><i class="fas fa-book"></i> Syllabus</a></li>
+                            <li><a href="#timetable"><i class="fas fa-clock"></i> Time Table</a></li>
+                            <li><a href="#results"><i class="fas fa-chart-bar"></i> Results</a></li>
+                            <li><a href="#placements"><i class="fas fa-briefcase"></i> Placements</a></li>
+                            <li><a href="#research"><i class="fas fa-microscope"></i> Research</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Department Stats</h3>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Faculty Members</span>
+                                <span class="stat-value">25+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Research Papers</span>
+                                <span class="stat-value">150+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Industry Partners</span>
+                                <span class="stat-value">20+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Placement Rate</span>
+                                <span class="stat-value">95%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision-mission" class="dept-section bg-light">
+        <div class="container">
+            <div class="vision-mission-grid">
+                <div class="vision-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Vision</h3>
+                    <p>To deliver the qualitative, innovative and ethical computer science technocrats who strive for the benefit of society.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Mission</h3>
+                    <p>Nurturing the future leaders in academia, information technology, industry and entrepreneurial pursuit, through a contemporary curriculum of theory and application that develops the ability to solve problems individually and in teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PEO, PO, PSO Section -->
+    <section id="peo-po-pso" class="dept-section">
+        <div class="container">
+            <h2>Program Educational Objectives, Program Outcomes & Program Specific Outcomes</h2>
+            
+            <div class="peo-po-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="peo">PEO's</button>
+                    <button class="tab-btn" data-tab="po">PO's</button>
+                    <button class="tab-btn" data-tab="pso">PSO's</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="peo" class="tab-pane active">
+                        <h3>Program Educational Objectives (PEOs)</h3>
+                        <div class="objectives-list">
+                            <div class="objective-item">
+                                <span class="obj-number">PEO1</span>
+                                <p>Graduates will have successful careers in computer science and engineering or related fields, and will contribute effectively in multidisciplinary teams.</p>
+                            </div>
+                            <div class="objective-item">
+                                <span class="obj-number">PEO2</span>
+                                <p>Graduates will demonstrate leadership qualities, communicate effectively, and engage in lifelong learning to adapt to changing technologies.</p>
+                            </div>
+                            <div class="objective-item">
+                                <span class="obj-number">PEO3</span>
+                                <p>Graduates will pursue advanced studies, research, or entrepreneurial endeavors in computer science and engineering.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="po" class="tab-pane">
+                        <h3>Program Outcomes (POs)</h3>
+                        <div class="outcomes-grid">
+                            <div class="outcome-card">
+                                <h4>PO1: Engineering Knowledge</h4>
+                                <p>Apply knowledge of mathematics, science, and engineering fundamentals to solve complex engineering problems.</p>
+                            </div>
+                            <div class="outcome-card">
+                                <h4>PO2: Problem Analysis</h4>
+                                <p>Identify, formulate, and analyze complex engineering problems using principles of mathematics and engineering sciences.</p>
+                            </div>
+                            <div class="outcome-card">
+                                <h4>PO3: Design/Development</h4>
+                                <p>Design solutions for complex engineering problems considering public health, safety, and cultural aspects.</p>
+                            </div>
+                            <div class="outcome-card">
+                                <h4>PO4: Investigation</h4>
+                                <p>Conduct investigations of complex problems using research-based knowledge and methods.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pso" class="tab-pane">
+                        <h3>Program Specific Outcomes (PSOs)</h3>
+                        <div class="pso-list">
+                            <div class="pso-item">
+                                <span class="pso-number">PSO1</span>
+                                <p>Professional Skills: Ability to design, develop, and maintain software systems using modern programming languages and development tools.</p>
+                            </div>
+                            <div class="pso-item">
+                                <span class="pso-number">PSO2</span>
+                                <p>Problem Solving: Ability to analyze complex computational problems and develop efficient algorithmic solutions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="dept-section bg-light">
+        <div class="container">
+            <h2>Faculty Members</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="Dr. John Smith" loading="lazy">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Dr. John Smith</h4>
+                        <p class="designation">Professor & HOD</p>
+                        <p class="qualification">Ph.D. in Computer Science</p>
+                        <p class="specialization">Artificial Intelligence, Machine Learning</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> john.smith@gpcet.edu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616c6d4e6e8?w=200&h=200&fit=crop&crop=face" alt="Dr. Emily Davis" loading="lazy">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Dr. Emily Davis</h4>
+                        <p class="designation">Associate Professor</p>
+                        <p class="qualification">Ph.D. in Software Engineering</p>
+                        <p class="specialization">Software Engineering, Data Mining</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> emily.davis@gpcet.edu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" alt="Dr. Michael Johnson" loading="lazy">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Dr. Michael Johnson</h4>
+                        <p class="designation">Assistant Professor</p>
+                        <p class="qualification">Ph.D. in Computer Networks</p>
+                        <p class="specialization">Network Security, IoT</p>
+                        <div class="faculty-contact">
+                            <span><i class="fas fa-envelope"></i> michael.johnson@gpcet.edu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratories Section -->
+    <section id="laboratories" class="dept-section">
+        <div class="container">
+            <h2>Laboratories</h2>
+            <div class="labs-grid">
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>Programming Laboratory</h4>
+                    <p>Equipped with latest computers and software for programming practice in C, C++, Java, Python, and other languages.</p>
+                    <ul class="lab-features">
+                        <li>40 High-end Computers</li>
+                        <li>Latest IDEs and Compilers</li>
+                        <li>Network Connectivity</li>
+                    </ul>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>Database Laboratory</h4>
+                    <p>Dedicated lab for database management systems with Oracle, MySQL, and MongoDB installations.</p>
+                    <ul class="lab-features">
+                        <li>Database Servers</li>
+                        <li>DBMS Software</li>
+                        <li>Data Analytics Tools</li>
+                    </ul>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4>Network Laboratory</h4>
+                    <p>Advanced networking lab with routers, switches, and network simulation software.</p>
+                    <ul class="lab-features">
+                        <li>Cisco Equipment</li>
+                        <li>Network Simulators</li>
+                        <li>Security Tools</li>
+                    </ul>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI & ML Laboratory</h4>
+                    <p>State-of-the-art lab for artificial intelligence and machine learning research and projects.</p>
+                    <ul class="lab-features">
+                        <li>GPU Workstations</li>
+                        <li>ML Frameworks</li>
+                        <li>Research Tools</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GPCET</h3>
+                    <p>Pioneering Innovative Education - Empowering future engineers with quality education and innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="cse.html">Departments</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="../news-events.html">News & Events</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GPCET. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Department page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and panes
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanes.forEach(pane => pane.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding pane
+                    button.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+
+            // Department navigation smooth scroll
+            const deptNavLinks = document.querySelectorAll('.dept-nav-link');
+            deptNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        // Remove active class from all nav links
+                        deptNavLinks.forEach(navLink => navLink.classList.remove('active'));
+                        // Add active class to clicked link
+                        link.classList.add('active');
+                        
+                        // Smooth scroll to target section
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

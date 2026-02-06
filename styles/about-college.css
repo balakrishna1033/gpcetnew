@@ -1,0 +1,576 @@
+/* About College Page Styles */
+
+.about-college-page {
+    background: #f8f9fa;
+    padding: 3rem 0;
+    min-height: 600px;
+}
+
+/* Page Title */
+.page-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title h1 {
+    font-size: 2.8rem;
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.title-underline {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Content Sections */
+.content-section {
+    background: white;
+    border-radius: 12px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #f0f0f0;
+}
+
+.section-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Section Content */
+.section-content {
+    color: #555;
+    line-height: 1.8;
+}
+
+.section-content p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    font-size: 1.05rem;
+}
+
+.section-content h3 {
+    color: #34495e;
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem 0;
+    font-weight: 600;
+}
+
+.section-content strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.section-content em {
+    color: #667eea;
+    font-style: italic;
+}
+
+/* Highlight Box */
+.highlight-box {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-left: 4px solid #667eea;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 8px;
+}
+
+.highlight-box p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* Programs Grid */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.program-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.program-card:hover {
+    border-color: #667eea;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+}
+
+.program-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.program-card h4 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.program-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.program-card ul li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #555;
+}
+
+.program-card ul li:before {
+    content: '\f058';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: #667eea;
+}
+
+/* Stats Highlight */
+.stats-highlight {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+}
+
+.stat-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2.5rem 4rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: scale(1.05);
+}
+
+.stat-item i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.stat-item h3 {
+    font-size: 3.5rem;
+    margin: 0.5rem 0;
+    font-weight: 700;
+}
+
+.stat-item p {
+    font-size: 1.2rem;
+    margin: 0;
+    opacity: 0.95;
+    text-align: center;
+}
+
+/* Feature Highlight */
+.feature-highlight {
+    background: linear-gradient(135deg, #43e97b15 0%, #38f9d715 100%);
+    border-left: 4px solid #43e97b;
+    padding: 2.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.feature-highlight i {
+    font-size: 3rem;
+    color: #43e97b;
+    flex-shrink: 0;
+}
+
+.feature-highlight p {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2c3e50;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* Vision Section */
+.vision-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.vision-section .section-header {
+    border-bottom-color: rgba(255,255,255,0.2);
+}
+
+.vision-section .section-icon {
+    background: rgba(255,255,255,0.2);
+}
+
+.vision-section .section-header h2 {
+    color: white;
+}
+
+.vision-box {
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.vision-box p {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Mission Section */
+.mission-section {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.mission-section .section-header {
+    border-bottom-color: rgba(255,255,255,0.2);
+}
+
+.mission-section .section-icon {
+    background: rgba(255,255,255,0.2);
+}
+
+.mission-section .section-header h2 {
+    color: white;
+}
+
+.mission-box {
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.mission-box p {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Quality Policy Section */
+.quality-section {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.quality-section .section-header {
+    border-bottom-color: rgba(255,255,255,0.2);
+}
+
+.quality-section .section-icon {
+    background: rgba(255,255,255,0.2);
+}
+
+.quality-section .section-header h2 {
+    color: white;
+}
+
+.quality-box {
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.quality-box p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: white;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.quality-box h3 {
+    color: white;
+    font-size: 1.4rem;
+    margin: 2rem 0 1.5rem 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+.quality-points {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.quality-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.quality-point:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(10px);
+}
+
+.quality-point i {
+    font-size: 1.8rem;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.quality-point p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: white;
+    text-align: left;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .about-college-page {
+        padding: 2rem 0;
+    }
+    
+    .content-section {
+        padding: 2rem;
+    }
+    
+    .page-title h1 {
+        font-size: 2.2rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .section-header h2 {
+        font-size: 1.6rem;
+    }
+    
+    .programs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .feature-highlight {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-section {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .page-title h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .section-content p {
+        font-size: 1rem;
+    }
+    
+    .stat-item {
+        padding: 2rem 3rem;
+    }
+    
+    .stat-item h3 {
+        font-size: 2.5rem;
+    }
+    
+    .vision-box p,
+    .mission-box p,
+    .quality-box p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-college-page {
+        padding: 1rem 0;
+    }
+    
+    .content-section {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+    
+    .page-title h1 {
+        font-size: 1.5rem;
+    }
+    
+    .section-header {
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .section-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .highlight-box,
+    .vision-box,
+    .mission-box,
+    .quality-box {
+        padding: 1.5rem;
+    }
+    
+    .stat-item {
+        padding: 1.5rem 2rem;
+    }
+    
+    .stat-item i {
+        font-size: 2rem;
+    }
+    
+    .stat-item h3 {
+        font-size: 2rem;
+    }
+    
+    .stat-item p {
+        font-size: 1rem;
+    }
+    
+    .program-card {
+        padding: 1.5rem;
+    }
+    
+    .quality-point {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .top-header,
+    .main-header,
+    .news-ticker,
+    .main-footer {
+        display: none;
+    }
+    
+    .about-college-page {
+        padding: 0;
+    }
+    
+    .content-section {
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animation for sections on scroll */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Stagger animation for multiple sections */
+.content-section:nth-child(1) { animation-delay: 0.1s; }
+.content-section:nth-child(2) { animation-delay: 0.2s; }
+.content-section:nth-child(3) { animation-delay: 0.3s; }
+.content-section:nth-child(4) { animation-delay: 0.4s; }
+.content-section:nth-child(5) { animation-delay: 0.5s; }

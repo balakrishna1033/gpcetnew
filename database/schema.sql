@@ -63,6 +63,21 @@ CREATE TABLE events (
     featured BOOLEAN DEFAULT FALSE
 );
 
+-- Banners table for homepage slider
+CREATE TABLE banners (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    subtitle VARCHAR(500),
+    description TEXT,
+    image_url VARCHAR(500) NOT NULL,
+    button_text VARCHAR(100),
+    button_url VARCHAR(500),
+    display_order INT DEFAULT 0,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 -- Event registrations table
 CREATE TABLE event_registrations (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -115,6 +130,16 @@ CREATE TABLE admin_users (
     status ENUM('active', 'inactive') DEFAULT 'active'
 );
 
+-- Ticker items table for news ticker
+CREATE TABLE ticker_items (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    text VARCHAR(200) NOT NULL,
+    priority INT DEFAULT 2,
+    active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 -- Insert sample data
 INSERT INTO departments (code, name, description, head_name, faculty_count, student_count, image_url, facilities, specializations, achievements, programs) VALUES
 ('CSE', 'Computer Science & Engineering', 'Leading the digital revolution with cutting-edge curriculum in AI, ML, and software development.', 'Dr. Sarah Johnson', 45, 800, 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=200&fit=crop', 'Advanced Computing Lab,AI Research Center,Software Development Lab,Cybersecurity Lab', 'Artificial Intelligence,Machine Learning,Data Science,Cybersecurity,Software Engineering,Web Development', 'Top placement record in tech companies,Multiple research publications in AI,Winner of national coding competitions', 'B.Tech CSE,M.Tech CSE,PhD CSE'),
@@ -140,5 +165,216 @@ INSERT INTO events (title, description, category, start_date, end_date, start_ti
 ('Research Symposium 2024', 'Annual research symposium showcasing student and faculty research projects. Poster presentations, paper presentations, and keynote speeches by renowned researchers.', 'research', '2024-05-15', '2024-05-16', '09:00:00', '17:00:00', 'Conference Hall', TRUE, '2024-05-10', 500, 'research@techengcollege.edu', FALSE);
 
 -- Create default admin user (password: admin123)
+-- First, let's create the user with a simple password for testing
 INSERT INTO admin_users (username, email, password_hash, full_name, role) VALUES
-('admin', 'admin@techengcollege.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'System Administrator', 'super_admin');
+('admin', 'admin@techengcollege.edu', 'admin123', 'System Administrator', 'super_admin');
+
+-- Insert sample banners for homepage slider
+INSERT INTO banners (title, subtitle, description, image_url, button_text, button_url, display_order, is_active) VALUES
+('Welcome to TechEng College', 'Excellence in Engineering Education', 'Shaping tomorrow\'s engineers with cutting-edge technology and innovative learning methods.', 'https://images.unsplash.com/photo-1562774053-701939374585?w=1200&h=600&fit=crop', 'Learn More', '#about', 1, TRUE),
+('State-of-the-Art Facilities', 'Modern Labs & Research Centers', 'Experience hands-on learning in our world-class laboratories and research facilities.', 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&h=600&fit=crop', 'Explore Facilities', '#departments', 2, TRUE),
+('Industry Partnerships', 'Connect with Leading Companies', 'Our strong industry partnerships provide excellent internship and placement opportunities.', 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=600&fit=crop', 'View Partnerships', '#about', 3, TRUE),
+('Join Our Community', 'Applications Now Open', 'Be part of our vibrant engineering community and start your journey to success.', 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=600&fit=crop', 'Apply Now', '#admissions', 4, TRUE);
+
+-- Insert sample ticker items
+INSERT INTO ticker_items (text, priority, active) VALUES
+('🎓 Admissions open for Academic Year 2024-25 - Apply Now!', 4, TRUE),
+('🏆 GPCET students win National Level Technical Competition', 3, TRUE),
+('📚 New Research Lab inaugurated in Computer Science Department', 2, TRUE),
+('🌟 Placement Drive 2024 - 95% students placed in top companies', 3, TRUE),
+('🔬 International Conference on Innovation & Technology - March 2024', 2, TRUE),
+('📢 Industry Expert Lecture Series starts February 1st', 2, TRUE),
+('🚀 Startup Incubation Center now accepting applications', 3, TRUE),
+('🌱 Green Campus Initiative - Making GPCET carbon neutral by 2030', 1, TRUE);
+
+-- Faculty table
+CREATE TABLE faculty (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    department_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    designation VARCHAR(100) NOT NULL,
+    qualification VARCHAR(255),
+    specialization TEXT,
+    experience_years INT DEFAULT 0,
+    email VARCHAR(255),
+    phone VARCHAR(20),
+    image_url VARCHAR(500),
+    research_interests TEXT,
+    publications TEXT,
+    awards TEXT,
+    is_hod BOOLEAN DEFAULT FALSE,
+    display_order INT DEFAULT 0,
+    status ENUM('active', 'inactive') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+);
+
+-- Laboratories table
+CREATE TABLE laboratories (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    department_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    equipment TEXT,
+    features TEXT,
+    capacity INT DEFAULT 0,
+    image_url VARCHAR(500),
+    incharge_faculty_id INT,
+    display_order INT DEFAULT 0,
+    status ENUM('active', 'inactive') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE,
+    FOREIGN KEY (incharge_faculty_id) REFERENCES faculty(id) ON DELETE SET NULL
+);
+
+-- Department Vision & Mission table
+CREATE TABLE department_vision_mission (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    department_id INT NOT NULL,
+    vision TEXT NOT NULL,
+    mission TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+);
+
+-- Program Educational Objectives (PEOs) table
+CREATE TABLE program_objectives (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    department_id INT NOT NULL,
+    type ENUM('PEO', 'PO', 'PSO') NOT NULL,
+    objective_number VARCHAR(10) NOT NULL,
+    title VARCHAR(255),
+    description TEXT NOT NULL,
+    display_order INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+);
+
+-- Department Statistics table
+CREATE TABLE department_stats (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    department_id INT NOT NULL,
+    stat_name VARCHAR(100) NOT NULL,
+    stat_value VARCHAR(50) NOT NULL,
+    display_order INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+);
+
+-- Department Quick Links table
+CREATE TABLE department_quick_links (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    department_id INT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    url VARCHAR(500) NOT NULL,
+    icon VARCHAR(50),
+    display_order INT DEFAULT 0,
+    status ENUM('active', 'inactive') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+);
+
+-- Insert sample faculty data
+INSERT INTO faculty (department_id, name, designation, qualification, specialization, experience_years, email, image_url, research_interests, is_hod, display_order) VALUES
+-- CSE Faculty
+(1, 'Dr. Sarah Johnson', 'Professor & HOD', 'Ph.D. in Computer Science', 'Artificial Intelligence, Machine Learning', 15, 'sarah.johnson@gpcet.edu', 'https://images.unsplash.com/photo-1494790108755-2616c6d4e6e8?w=200&h=200&fit=crop&crop=face', 'Deep Learning, Natural Language Processing, Computer Vision', TRUE, 1),
+(1, 'Dr. Michael Chen', 'Associate Professor', 'Ph.D. in Software Engineering', 'Software Engineering, Data Mining', 12, 'michael.chen@gpcet.edu', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face', 'Software Architecture, Big Data Analytics', FALSE, 2),
+(1, 'Dr. Emily Davis', 'Assistant Professor', 'Ph.D. in Computer Networks', 'Network Security, IoT', 8, 'emily.davis@gpcet.edu', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', 'Cybersecurity, Internet of Things, Blockchain', FALSE, 3),
+
+-- Mechanical Faculty
+(2, 'Dr. Robert Wilson', 'Professor & HOD', 'Ph.D. in Mechanical Engineering', 'Thermal Engineering, Manufacturing', 18, 'robert.wilson@gpcet.edu', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face', 'Heat Transfer, Advanced Manufacturing, Robotics', TRUE, 1),
+(2, 'Dr. Lisa Anderson', 'Associate Professor', 'Ph.D. in Manufacturing Engineering', 'CAD/CAM, Automation', 10, 'lisa.anderson@gpcet.edu', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face', 'Computer Aided Design, Industrial Automation', FALSE, 2),
+
+-- EEE Faculty
+(3, 'Dr. James Martinez', 'Professor & HOD', 'Ph.D. in Electrical Engineering', 'Power Systems, Renewable Energy', 16, 'james.martinez@gpcet.edu', 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&h=200&fit=crop&crop=face', 'Smart Grids, Solar Energy Systems, Power Electronics', TRUE, 1),
+(3, 'Dr. Priya Sharma', 'Associate Professor', 'Ph.D. in Electronics Engineering', 'Control Systems, Signal Processing', 11, 'priya.sharma@gpcet.edu', 'https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=200&h=200&fit=crop&crop=face', 'Digital Signal Processing, Control Theory', FALSE, 2);
+
+-- Insert sample laboratory data
+INSERT INTO laboratories (department_id, name, description, equipment, features, capacity, display_order) VALUES
+-- CSE Labs
+(1, 'Programming Laboratory', 'Equipped with latest computers and software for programming practice in C, C++, Java, Python, and other languages.', 'High-end Computers, Latest IDEs and Compilers, Network Connectivity', '40 High-end Computers,Latest IDEs and Compilers,Network Connectivity', 40, 1),
+(1, 'Database Laboratory', 'Dedicated lab for database management systems with Oracle, MySQL, and MongoDB installations.', 'Database Servers, DBMS Software, Data Analytics Tools', 'Database Servers,DBMS Software,Data Analytics Tools', 35, 2),
+(1, 'AI & ML Laboratory', 'State-of-the-art lab for artificial intelligence and machine learning research and projects.', 'GPU Workstations, ML Frameworks, Research Tools', 'GPU Workstations,ML Frameworks,Research Tools', 30, 3),
+(1, 'Network Laboratory', 'Advanced networking lab with routers, switches, and network simulation software.', 'Cisco Equipment, Network Simulators, Security Tools', 'Cisco Equipment,Network Simulators,Security Tools', 25, 4),
+
+-- Mechanical Labs
+(2, 'Manufacturing Laboratory', 'Equipped with CNC machines, lathes, milling machines, and modern manufacturing equipment for hands-on learning.', 'CNC Machines, Conventional Machines, Measuring Instruments', 'CNC Machines,Conventional Machines,Measuring Instruments', 30, 1),
+(2, 'Thermal Engineering Lab', 'Advanced laboratory for studying heat transfer, thermodynamics, and fluid mechanics with modern equipment.', 'Heat Transfer Setup, IC Engine Test Rig, Fluid Mechanics Equipment', 'Heat Transfer Setup,IC Engine Test Rig,Fluid Mechanics Equipment', 25, 2),
+(2, 'CAD/CAM Laboratory', 'Modern computer lab with latest CAD/CAM software for design and manufacturing applications.', 'AutoCAD, SolidWorks, ANSYS, CATIA, High-end Workstations', 'AutoCAD SolidWorks,ANSYS CATIA,High-end Workstations', 35, 3),
+
+-- EEE Labs
+(3, 'Power Systems Laboratory', 'Advanced laboratory for studying power generation, transmission, and distribution systems with modern equipment.', 'Power System Simulator, Protection Relay Testing, Load Flow Analysis', 'Power System Simulator,Protection Relay Testing,Load Flow Analysis', 30, 1),
+(3, 'Power Electronics Lab', 'State-of-the-art facility for power electronics circuits, converters, and motor drive systems.', 'DC-DC Converters, Inverter Circuits, Motor Drive Systems', 'DC-DC Converters,Inverter Circuits,Motor Drive Systems', 25, 2),
+(3, 'Renewable Energy Lab', 'Modern laboratory focusing on solar, wind, and other renewable energy systems and technologies.', 'Solar PV Systems, Wind Energy Setup, Energy Storage Systems', 'Solar PV Systems,Wind Energy Setup,Energy Storage Systems', 20, 3);
+
+-- Insert Vision & Mission data
+INSERT INTO department_vision_mission (department_id, vision, mission) VALUES
+(1, 'To deliver the qualitative, innovative and ethical computer science technocrats who strive for the benefit of society.', 'Nurturing the future leaders in academia, information technology, industry and entrepreneurial pursuit, through a contemporary curriculum of theory and application that develops the ability to solve problems individually and in teams.'),
+(2, 'To be a center of excellence in mechanical engineering education and research, producing innovative engineers who contribute to sustainable technological advancement and societal development.', 'To provide quality education in mechanical engineering through innovative teaching methods, state-of-the-art facilities, and industry collaboration, fostering research and entrepreneurship among students and faculty.'),
+(3, 'To be a leading department in electrical and electronics engineering education and research, contributing to sustainable energy solutions and technological advancement for societal benefit.', 'To provide comprehensive education in electrical and electronics engineering, foster innovation and research in power systems and renewable energy, and develop ethical engineers who contribute to sustainable development.');
+
+-- Insert Program Objectives (PEOs)
+INSERT INTO program_objectives (department_id, type, objective_number, title, description, display_order) VALUES
+-- CSE PEOs
+(1, 'PEO', 'PEO1', 'Professional Excellence', 'Graduates will have successful careers in computer science and engineering or related fields, and will contribute effectively in multidisciplinary teams.', 1),
+(1, 'PEO', 'PEO2', 'Leadership & Communication', 'Graduates will demonstrate leadership qualities, communicate effectively, and engage in lifelong learning to adapt to changing technologies.', 2),
+(1, 'PEO', 'PEO3', 'Advanced Studies & Research', 'Graduates will pursue advanced studies, research, or entrepreneurial endeavors in computer science and engineering.', 3),
+
+-- CSE POs
+(1, 'PO', 'PO1', 'Engineering Knowledge', 'Apply knowledge of mathematics, science, and engineering fundamentals to solve complex engineering problems.', 1),
+(1, 'PO', 'PO2', 'Problem Analysis', 'Identify, formulate, and analyze complex engineering problems using principles of mathematics and engineering sciences.', 2),
+(1, 'PO', 'PO3', 'Design/Development', 'Design solutions for complex engineering problems considering public health, safety, and cultural aspects.', 3),
+(1, 'PO', 'PO4', 'Investigation', 'Conduct investigations of complex problems using research-based knowledge and methods.', 4),
+
+-- CSE PSOs
+(1, 'PSO', 'PSO1', 'Professional Skills', 'Ability to design, develop, and maintain software systems using modern programming languages and development tools.', 1),
+(1, 'PSO', 'PSO2', 'Problem Solving', 'Ability to analyze complex computational problems and develop efficient algorithmic solutions.', 2);
+
+-- Insert Department Statistics
+INSERT INTO department_stats (department_id, stat_name, stat_value, display_order) VALUES
+-- CSE Stats
+(1, 'Faculty Members', '25+', 1),
+(1, 'Research Papers', '150+', 2),
+(1, 'Industry Partners', '20+', 3),
+(1, 'Placement Rate', '95%', 4),
+
+-- Mechanical Stats
+(2, 'Faculty Members', '20+', 1),
+(2, 'Research Papers', '120+', 2),
+(2, 'Industry Partners', '15+', 3),
+(2, 'Placement Rate', '92%', 4),
+
+-- EEE Stats
+(3, 'Faculty Members', '18+', 1),
+(3, 'Research Papers', '100+', 2),
+(3, 'Industry Partners', '12+', 3),
+(3, 'Placement Rate', '90%', 4);
+
+-- Insert Quick Links
+INSERT INTO department_quick_links (department_id, title, url, icon, display_order) VALUES
+-- CSE Quick Links
+(1, 'Syllabus', '#syllabus', 'fas fa-book', 1),
+(1, 'Time Table', '#timetable', 'fas fa-clock', 2),
+(1, 'Results', '#results', 'fas fa-chart-bar', 3),
+(1, 'Placements', '#placements', 'fas fa-briefcase', 4),
+(1, 'Research', '#research', 'fas fa-microscope', 5),
+
+-- Mechanical Quick Links
+(2, 'Syllabus', '#syllabus', 'fas fa-book', 1),
+(2, 'Time Table', '#timetable', 'fas fa-clock', 2),
+(2, 'Results', '#results', 'fas fa-chart-bar', 3),
+(2, 'Placements', '#placements', 'fas fa-briefcase', 4),
+(2, 'Research', '#research', 'fas fa-microscope', 5),
+
+-- EEE Quick Links
+(3, 'Syllabus', '#syllabus', 'fas fa-book', 1),
+(3, 'Time Table', '#timetable', 'fas fa-clock', 2),
+(3, 'Results', '#results', 'fas fa-chart-bar', 3),
+(3, 'Placements', '#placements', 'fas fa-briefcase', 4),
+(3, 'Research', '#research', 'fas fa-microscope', 5);
